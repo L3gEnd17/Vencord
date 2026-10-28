@@ -19,7 +19,6 @@
 import { definePluginSettings, migratePluginSetting, migratePluginSettings } from "@api/Settings";
 import { Button, LinkButton } from "@components/Button";
 import { Card } from "@components/Card";
-import { Heading } from "@components/Heading";
 import { Margins } from "@components/margins";
 import { Paragraph } from "@components/Paragraph";
 import { Devs } from "@utils/constants";
@@ -249,7 +248,7 @@ function CustomInstanceAboutComponent() {
     if (!instanceAPIBaseUrl || !instanceBaseURL)
         return (
             <Card variant="danger">
-                <Heading className={Margins.bottom8}>Invalid ListenBrainz compatible instance</Heading>
+                <Paragraph size="md" weight="medium" className={Margins.bottom8}>Invalid ListenBrainz compatible instance</Paragraph>
                 <Paragraph>Provide both the <b>API Base URL</b> and the <b>Instance Base URL</b> for your custom ListenBrainz instance or switch back to ListenBrainz/Last.FM</Paragraph>
             </Card>
         );
@@ -257,7 +256,7 @@ function CustomInstanceAboutComponent() {
     if (!cspAllowed)
         return (
             <Card variant="warning">
-                <Heading className={Margins.bottom8}>Allow Vencord to connect to ListenBrainz instance</Heading>
+                <Paragraph size="md" weight="medium" className={Margins.bottom8}>Allow Vencord to connect to ListenBrainz instance</Paragraph>
                 <Paragraph>To use your custom ListenBrainz instance, you must first allow Vencord to connect to it.</Paragraph>
                 <Button
                     size="small"
@@ -295,8 +294,8 @@ export default definePlugin({
         if (settings.store.scrobblerBackend === "lastfm")
             return (
                 <Card>
-                    <Heading tag="h4" className={Margins.bottom20}>Last.FM</Heading>
-                    <Heading className={Margins.bottom8}>How to create an API key</Heading>
+                    <Paragraph size="md" weight="semibold" className={Margins.bottom20}>Last.FM</Paragraph>
+                    <Paragraph size="md" weight="medium" className={Margins.bottom8}>How to create an API key</Paragraph>
                     <Paragraph>Set <strong>Application name</strong> and <strong>Application description</strong> to anything and leave the rest blank.</Paragraph>
                     <LinkButton size="small" href="https://www.last.fm/api/account/create" className={Margins.top8}>Create API Key</LinkButton>
                 </Card>
@@ -318,7 +317,7 @@ export default definePlugin({
     },
 
     async updatePresence() {
-        const { username } = settings.store;
+        const { username, scrobblerBackend, instanceAPIBaseUrl, instanceBaseURL } = settings.store;
 
         if (!username) return;
         if (hasInvalidCustomInstance()) return;

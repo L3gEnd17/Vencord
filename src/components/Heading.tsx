@@ -4,26 +4,44 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { Text, type TextProps, type TextSize, type TextWeight } from "./Text";
+import "./Heading.css";
+
+import { classes } from "@utils/misc";
+import type { ComponentPropsWithoutRef } from "react";
 
 export type HeadingTag = `h${1 | 2 | 3 | 4 | 5 | 6}`;
-export type HeadingProps<Tag extends HeadingTag = "h5"> = TextProps<Tag>;
 
-const HeadingDefaults: Record<HeadingTag, { size: TextSize; weight: TextWeight; }> = {
-    h1: { size: "xl", weight: "bold" },
-    h2: { size: "lg", weight: "bold" },
-    h3: { size: "lg", weight: "semibold" },
-    h4: { size: "md", weight: "semibold" },
-    h5: { size: "md", weight: "medium" },
-    h6: { size: "sm", weight: "medium" },
+export type HeadingProps<Tag extends HeadingTag> = ComponentPropsWithoutRef<Tag> & {
+    tag?: Tag;
 };
 
-export function Heading<T extends HeadingTag = "h5">(props: HeadingProps<T>) {
-    const { tag = "h5", children, ...restProps } = props;
+function HeadingBase<T extends HeadingTag>(props: HeadingProps<T>) {
+    const {
+        tag: Tag = "h5",
+        children,
+        className,
+        ...restProps
+    } = props;
 
     return (
-        <Text tag={tag} {...HeadingDefaults[tag]} {...restProps}>
+        <Tag className={classes(`vc-${Tag}`, !className && `vc-${Tag}-defaultMargin`, className)} {...restProps}>
             {children}
-        </Text>
+        </Tag>
     );
 }
+
+// #region Old compability
+
+/** @deprecated Use `Paragraph`, `Span` or `Text` instead */
+export const Heading = HeadingBase as never;
+
+/** @deprecated Use `Paragraph`, `Span` or `Text` instead */
+export const HeadingPrimary = ((props: HeadingProps<"h2">) => <HeadingBase tag="h2" {...props} />) as never;
+
+/** @deprecated Use `Paragraph`, `Span` or `Text` instead */
+export const HeadingSecondary = ((props: HeadingProps<"h3">) => <HeadingBase tag="h3" {...props} />) as never;
+
+/** @deprecated Use `Paragraph`, `Span` or `Text` instead */
+export const HeadingTertiary = ((props: HeadingProps<"h4">) => <HeadingBase tag="h4" {...props} />) as never;
+
+// #endregion

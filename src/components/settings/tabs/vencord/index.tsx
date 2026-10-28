@@ -20,7 +20,6 @@ import { openNotificationLogModal } from "@api/Notifications/notificationLog";
 import { useSettings } from "@api/Settings";
 import { Divider } from "@components/Divider";
 import { FormSwitch } from "@components/FormSwitch";
-import { Heading } from "@components/Heading";
 import { FolderIcon, GithubIcon, LogIcon, PaintbrushIcon, RestartIcon } from "@components/Icons";
 import { Paragraph } from "@components/Paragraph";
 import { QuickAction, QuickActionCard } from "@components/settings/QuickAction";
@@ -41,7 +40,6 @@ import { React, useMemo, UserStore } from "@webpack/common";
 import { DonateButtonComponent, isDonor } from "./DonateButton";
 import { MacOSVibrancySettings } from "./MacVibrancySettings";
 import { NotificationSection } from "./NotificationSettings";
-import { openPlayground } from "./playground";
 import { WindowsMaterialSettings } from "./WindowsMaterialSettings";
 
 const DEFAULT_DONATE_IMAGE = "https://cdn.discordapp.com/emojis/1026533090627174460.png";
@@ -56,7 +54,7 @@ type KeysOfType<Object, Type> = {
 }[keyof Object];
 
 function Switches() {
-    const settings = useSettings(["useQuickCss", "disableBackgroundOptimization", "enableReactDevtools", "frameless", "nativeTitleBar", "transparent", "winCtrlQ", "disableMinSize"]);
+    const settings = useSettings(["useQuickCss", "enableReactDevtools", "frameless", "nativeTitleBar", "transparent", "winCtrlQ", "disableMinSize"]);
     const { disableAnalytics } = NoTrack.settings.use(["disableAnalytics"]);
 
     const Switches = [
@@ -75,12 +73,6 @@ function Switches() {
             title: "Block Discord Analytics",
             description: NoTrack.settings.def.disableAnalytics.description,
             restartRequired: NoTrack.settings.def.disableAnalytics.restartNeeded,
-        },
-        IS_DISCORD_DESKTOP && {
-            key: "disableBackgroundOptimization",
-            title: "Disable Background Optimization",
-            description: "Keeps the app window updating even when it is not fully focused. Solves Discord unloading / disconnecting",
-            restartRequired: true
         },
         IS_DISCORD_DESKTOP && {
             key: "nativeTitleBar",
@@ -196,7 +188,7 @@ function VencordSettings() {
             )}
 
             <section>
-                <Heading className={Margins.bottom8}>Quick Actions</Heading>
+                <Paragraph size="md" weight="medium" className={Margins.bottom8}>Quick Actions</Paragraph>
 
                 <QuickActionCard>
                     <QuickAction
@@ -228,18 +220,13 @@ function VencordSettings() {
                         text="View Source Code"
                         action={() => VencordNative.native.openExternal("https://github.com/" + gitRemote)}
                     />
-                    {IS_DEV && <QuickAction
-                        Icon={PaintbrushIcon}
-                        text="Open Component Playground"
-                        action={() => openPlayground()}
-                    />}
                 </QuickActionCard>
             </section>
 
             <Divider />
 
             <section className={Margins.top16}>
-                <Heading className={Margins.bottom8}>Settings</Heading>
+                <Paragraph size="md" weight="medium" className={Margins.bottom8}>Settings</Paragraph>
                 <Paragraph className={Margins.bottom20} style={{ color: "var(--text-muted)" }}>
                     Hint: You can change the position of this settings section in the{" "}
                     <a onClick={() => openPluginModal(SettingsPlugin)}>

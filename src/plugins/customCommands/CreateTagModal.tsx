@@ -7,7 +7,6 @@
 import { InlineCode } from "@components/CodeBlock";
 import { ExpandableSection } from "@components/ExpandableCard";
 import { Flex } from "@components/Flex";
-import { Heading } from "@components/Heading";
 import { InfoIcon } from "@components/Icons";
 import { Margins } from "@components/margins";
 import { Paragraph } from "@components/Paragraph";
@@ -71,18 +70,18 @@ function CreateTagDialog({ initialValue, modalProps }: { initialValue: Tag; moda
         >
             <Flex flexDirection="column" gap={12}>
                 <section>
-                    <Heading className={Margins.bottom8}>Name</Heading>
+                    <Paragraph size="md" weight="medium" className={Margins.bottom8}>Name</Paragraph>
                     <TextInput value={name} onChange={setName} placeholder="greet" />
                 </section>
 
                 <section>
-                    <Heading className={Margins.bottom8}>Response</Heading>
+                    <Paragraph size="md" weight="medium" className={Margins.bottom8}>Response</Paragraph>
                     <TextArea value={message} onChange={setMessage} placeholder={EXAMPLE_RESPONSE} autosize />
                 </section>
 
                 {detectedArguments.length > 0 && (
                     <section>
-                        <Heading className={Margins.bottom8}>Detected Arguments</Heading>
+                        <Paragraph size="md" weight="medium" className={Margins.bottom8}>Detected Arguments</Paragraph>
                         <Paragraph>
                             <ul>
                                 {detectedArguments.map(arg => (
